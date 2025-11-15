@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy 21st Birthday</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            height: 100vh;
+            overflow: hidden;
+            background-image: url('bg.png');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        /* Overlay for better text readability */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.2);
+            z-index: 1;
+        }
+
+        .panel {
+            position: relative;
+            z-index: 2;
+            max-width: 900px;
+            width: 90%;
+            padding: 0;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+            animation: fadeIn 1.5s ease-in;
+            display: flex;
+            overflow: hidden;
+        }
+
+        .image-container {
+            flex: 0 0 280px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.08);
+            animation: slideInLeft 1.5s ease-in 0.2s backwards;
+        }
+
+        .profile-image {
+            width: 220px;
+            height: 220px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid rgba(255, 255, 255, 0.5);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4), 
+                        inset 0 0 0 3px rgba(255, 255, 255, 0.2);
+            position: relative;
+            z-index: 1;
+        }
+
+        .image-container::before {
+            content: '';
+            position: absolute;
+            width: 250px;
+            height: 250px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            animation: pulse 3s ease-in-out infinite;
+        }
+
+        .content-container {
+            flex: 1;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            text-align: left;
+            animation: slideInRight 1.5s ease-in 0.4s backwards;
+        }
+
+        .panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            border-radius: 20px;
+            padding: 2px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.1));
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            pointer-events: none;
+        }
+
+        h1 {
+            color: #fff;
+            font-size: 2.2em;
+            margin-bottom: 25px;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+
+        .message {
+            color: #fff;
+            font-size: 1.05em;
+            line-height: 1.9;
+            text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .message p {
+            margin-bottom: 15px;
+        }
+
+        .message p:last-child {
+            margin-bottom: 0;
+        }
+
+        .closing {
+            margin-top: 25px;
+            font-size: 1.2em;
+            font-weight: 500;
+            font-style: italic;
+            color: #fff;
+            text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.6);
+        }
+
+        .gift-button {
+            margin-top: 30px;
+            display: inline-block;
+            padding: 15px 40px;
+            background: rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            color: #fff;
+            font-size: 1.3em;
+            font-weight: 600;
+            text-decoration: none;
+            text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gift-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+
+        .gift-button:hover::before {
+            left: 100%;
+        }
+
+        .gift-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 25px rgba(0, 0, 0, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .gift-button:active {
+            transform: translateY(0);
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.6;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.3;
+            }
+        }
+
+        /* Responsive design */
+        @media (max-width: 768px) {
+            .panel {
+                flex-direction: column;
+                max-width: 600px;
+            }
+
+            .image-container {
+                flex: 0 0 auto;
+                padding: 25px;
+                background: rgba(255, 255, 255, 0.05);
+            }
+
+            .profile-image {
+                width: 160px;
+                height: 160px;
+            }
+
+            .image-container::before {
+                width: 190px;
+                height: 190px;
+            }
+
+            .content-container {
+                padding: 30px 25px;
+                text-align: center;
+            }
+
+            h1 {
+                font-size: 1.8em;
+            }
+
+            .message {
+                font-size: 1em;
+            }
+
+            .gift-button {
+                font-size: 1.1em;
+                padding: 12px 35px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .panel {
+                max-width: 95%;
+            }
+
+            .image-container {
+                padding: 20px;
+            }
+
+            .profile-image {
+                width: 140px;
+                height: 140px;
+            }
+
+            .image-container::before {
+                width: 170px;
+                height: 170px;
+            }
+
+            .content-container {
+                padding: 25px 20px;
+            }
+
+            h1 {
+                font-size: 1.5em;
+            }
+
+            .message {
+                font-size: 0.95em;
+            }
+
+            .closing {
+                font-size: 1.1em;
+            }
+
+            .gift-button {
+                font-size: 1em;
+                padding: 10px 30px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="panel">
+        <div class="image-container">
+            <img src="Prof.jpg" alt="Birthday Girl" class="profile-image">
+        </div>
+        <div class="content-container">
+            <h1>Happy 21st Birthday, my love.</h1>
+            <div class="message">
+                <p>On this special day, I wish you happiness, health, and success in all that you do. Your presence in my life is a true blessing, and I am deeply grateful for the love and joy you bring.</p>
+                <p>May your year ahead be filled with prosperity and fulfillment.</p>
+                <p class="closing">Again, happy birthday, my love. ❤️</p>
+            </div>
+            <a href="flower.html" class="gift-button">GIFT</a>
+        </div>
+    </div>
+</body>
+</html>
+
